@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адмін панель - Бібліотека</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+    <div class="page-loader"><div class="loader-spinner"></div></div>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <h2><i class="bi bi-book"></i> Бібліотека - Адмін панель</h2>
+                </div>
+                <div class="nav-links">
+                    <a href="dashboard.html" class="active">Панель</a>
+                    <a href="manage-books.html">Книги</a>
+                    <a href="manage-users.html">Користувачі</a>
+                    <a href="issue.html">Видачі</a>
+                    <a href="../statistics.html">Статистика</a>
+                    <a href="../../profile.html">Профіль</a>
+                    <button id="logoutBtn" class="btn btn-outline">Вийти</button>
+                    <button id="themeToggleBtn" class="btn btn-outline theme-toggle-btn" type="button" aria-label="Переключити тему"><i class="bi bi-moon-fill"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Панель адміністратора</h1>
+                <p>Огляд системи</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-icon"><i class="bi bi-book"></i></div>
+                    <div class="card-content">
+                        <h3 id="totalBooks">0</h3>
+                        <p>Всього книг</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon"><i class="bi bi-check-circle-fill"></i></div>
+                    <div class="card-content">
+                        <h3 id="availableBooks">0</h3>
+                        <p>Доступних книг</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon"><i class="bi bi-people-fill"></i></div>
+                    <div class="card-content">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Користувачів</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon"><i class="bi bi-journal-bookmark"></i></div>
+                    <div class="card-content">
+                        <h3 id="activeIssues">0</h3>
+                        <p>Активних видач</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon"><i class="bi bi-hourglass-split"></i></div>
+                    <div class="card-content">
+                        <h3 id="pendingRequests">0</h3>
+                        <p>Запитів на розгляді</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    <div class="card-content">
+                        <h3 id="lateReturns">0</h3>
+                        <p>Прострочених</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h2>Швидкі дії</h2>
+                <div class="actions-grid">
+                    <a href="manage-books.html" class="action-card">
+                        <div class="action-icon"><i class="bi bi-plus-circle-fill"></i></div>
+                        <h3>Додати книгу</h3>
+                        <p>Додати нову книгу до бібліотеки</p>
+                    </a>
+                    <a href="issue.html" class="action-card">
+                        <div class="action-icon"><i class="bi bi-card-checklist"></i></div>
+                        <h3>Переглянути запити</h3>
+                        <p>Обробити запити на видачу</p>
+                    </a>
+                    <a href="manage-users.html" class="action-card">
+                        <div class="action-icon"><i class="bi bi-person-fill"></i></div>
+                        <h3>Керувати користувачами</h3>
+                        <p>Переглянути та редагувати користувачів</p>
+                    </a>
+                    <a href="../statistics.html" class="action-card">
+                        <div class="action-icon"><i class="bi bi-bar-chart-line-fill"></i></div>
+                        <h3>Статистика</h3>
+                        <p>Переглянути детальну статистику</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Остання активність</h2>
+                <div class="activity-list" id="activityList">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/storage.js"></script>
+    <script src="../../js/admin/dashboard.js"></script>
+    <script src="../../js/animations.js"></script>
+</body>
+</html>

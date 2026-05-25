@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика - Бібліотека</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/statistics.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="page-loader"><div class="loader-spinner"></div></div>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <h2><i class="bi bi-book"></i> Бібліотека</h2>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="books.html">Книги</a>
+                    <a href="visitors.html">Відвідувачі</a>
+                    <a href="statistics.html" class="active">Статистика</a>
+                    <a href="../profile.html">Профіль</a>
+                    <button id="logoutBtn" class="btn btn-outline">Вийти</button>
+                    <button id="themeToggleBtn" class="btn btn-outline theme-toggle-btn" type="button" aria-label="Переключити тему"><i class="bi bi-moon-fill"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Статистика бібліотеки</h1>
+                <p>Аналітика та звіти</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-book"></i></div>
+                    <div class="stat-content">
+                        <h3 id="totalBooks">0</h3>
+                        <p>Всього книг</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+                    <div class="stat-content">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Всього користувачів</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-journal-bookmark"></i></div>
+                    <div class="stat-content">
+                        <h3 id="activeIssues">0</h3>
+                        <p>Активних видач</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                    <div class="stat-content">
+                        <h3 id="lateIssues">0</h3>
+                        <p>Прострочених</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h2>Розподіл за жанрами</h2>
+                    <canvas id="genresChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h2>Активність видач</h2>
+                    <canvas id="activityChart"></canvas>
+                </div>
+            </div>
+
+            <div class="quote-section">
+                <div class="quote-card">
+                    <h2>Цитата дня</h2>
+                    <div class="quote-content">
+                        <p class="quote-text" id="quoteText"></p>
+                        <p class="quote-author" id="quoteAuthor"></p>
+                    </div>
+                    <button class="btn btn-primary" id="newQuoteBtn">Нова цитата</button>
+                </div>
+            </div>
+
+            <div class="popular-books">
+                <h2>Популярні книги</h2>
+                <div class="popular-grid" id="popularBooksGrid">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/storage.js"></script>
+    <script src="../js/statistics.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>
