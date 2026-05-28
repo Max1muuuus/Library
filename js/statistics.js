@@ -17,7 +17,7 @@ if (navLinks && currentUser && currentUser.role === 'admin') {
     const adminLink = document.createElement('a');
     adminLink.href = 'admin/dashboard.html';
     adminLink.textContent = 'Admin Panel';
-    navLinks.insertBefore(adminLink, navLinks.children[navLinks.children.length - 1]);
+    navLinks.insertBefore(adminLink, navLinks.children[navLinks.children.length - 2]);
 }
 
 const quotes = [

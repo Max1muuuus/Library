@@ -1,15 +1,22 @@
 const currentUser = Storage.getCurrentUser();
 
 if (!currentUser) {
-    window.location.href = 'login.html';
+    window.location.href = '../login.html';
 }
 
 const logoutBtn = document.getElementById('logoutBtn');
 if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
         Storage.logout();
-        window.location.href = 'login.html';
+        window.location.href = '../login.html';
     });
+}
+const navLinks = document.getElementById('navLinks');
+if (navLinks && currentUser && currentUser.role === 'admin') {
+    const adminLink = document.createElement('a');
+    adminLink.href = 'pages/admin/dashboard.html';
+    adminLink.textContent = 'Admin Panel';
+    navLinks.insertBefore(adminLink, navLinks.children[navLinks.children.length - 2]);
 }
 
 const profileUsername = document.getElementById('profileUsername');
